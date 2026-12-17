@@ -17,30 +17,30 @@
   <meta name="twitter:title" content="MingYao Wang — Environmental & Health Economics"/>
   <meta name="twitter:description" content="Postdoctoral Fellow at Hitotsubashi University, on the 2026–27 job market. Environmental and health economics."/>
   <meta name="twitter:image" content="https://mingyaowang.com/assets/img/prof_pic.jpg"/>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%237c2128'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d6251'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=4">
   <script src="/assets/site.js?v=1" defer></script>
   <style>
     /* DVD-style bouncing square */
     .dvd {
       position: fixed; top: 0; left: 0; z-index: 90;
-      width: 56px; height: 56px; background: hsl(187, 70%, 55%);
-      opacity: 0.88; cursor: pointer; will-change: transform;
-      transition: background-color 0.25s;
+      width: 32px; height: 32px; background: hsl(187, 70%, 55%);
+      border: 8px solid transparent; background-clip: padding-box; opacity: 0.35; cursor: pointer; will-change: transform;
+      transition: background-color 0.25s, opacity 0.15s;
     }
+    .dvd:hover { opacity: 0.95; }
     .dvd-toast {
       position: fixed; z-index: 110; max-width: min(320px, 90vw);
-      padding: 0.55rem 0.9rem; background: #fff; border: 1px solid var(--ink);
+      padding: 0.55rem 0.9rem; background: var(--paper); border: 1px solid var(--rule);
       box-shadow: 0 4px 14px rgba(0,0,0,0.12);
       font-family: var(--serif); font-size: 1rem; color: var(--accent); line-height: 1.4;
       opacity: 0; transform: translateY(6px); pointer-events: none;
       transition: opacity 0.25s, transform 0.25s;
     }
     .dvd-toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 700px) { .dvd { width: 40px; height: 40px; } }
     @media (prefers-reduced-motion: reduce) { .dvd { display: none; } }
   </style>
 </head>
@@ -57,18 +57,18 @@
   </div>
 </nav>
 
-<div class="page">
+<main class="page">
 
   <!-- ABOUT / HERO -->
   <div class="hero" id="about">
     <div class="hero-text">
-      <h1>Hi, I'm MingYao&nbsp;Wang</h1>
+      <h1><span>Hi, I'm</span> MingYao&nbsp;Wang</h1>
       <div class="jobmarket">On the 2026–27 Economics Job Market</div>
       <div class="hero-bio">
         <p>
-          I specialize in Environmental and Health Economics, examining how environmental
-          factors and policies affect population health outcomes, with a particular focus on
-          air pollution, transboundary pollution, and environmental policy evaluation.
+          My research is in environmental and health economics. I study how pollution and
+          environmental policy affect population health, with a focus on air pollution,
+          transboundary pollution, and the evaluation of environmental policy.
         </p>
       </div>
       <div class="contact-block">
@@ -87,17 +87,17 @@
       </div>
     </div>
 
-    <div class="hero-photo-wrap">
-      <a class="photo-door" href="/tavern/" title="Last round?" aria-label="MingYao Wang (a hidden tavern game)"><img class="hero-photo" src="https://mingyaowang.com/assets/img/prof_pic.jpg" alt="MingYao Wang"/></a>
-      <div class="affil-card">
+    <figure class="hero-photo-wrap">
+      <a class="photo-door" href="/tavern/" title="Last round?" aria-label="MingYao Wang (a hidden tavern game)"><img class="hero-photo" width="800" height="800" src="https://mingyaowang.com/assets/img/prof_pic.jpg" alt="MingYao Wang"/></a>
+      <figcaption class="affil-card">
         <strong>Hitotsubashi University</strong>
         <p>Ph.D. in Economics</p>
         <p>Postdoctoral Fellow</p>
         <p class="affil-divider">Tokyo, Japan</p>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   </div>
-</div>
+</main>
 
 <footer>
   <div class="footer-inner">
