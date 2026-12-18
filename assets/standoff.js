@@ -497,249 +497,40 @@
   }
 
   // ---------- the two gunslingers ----------
-  // Both face right here, so the lit edge (!) always faces the middle of the
-  // street after mirroring. The eye glint (e) sits just below the brim.
+  // Deliberately chunky: 12x22 sprites whose pixels are 2x2 scene pixels.
+  var PX = 2;
   var RIDERS = [
     { tag: "P1", name: "AUTHOR", tagColor: "#7fd0ee",
-      pal: { H: "#483027", h: "#795035", l: "#af7b4c",
-        D: "#17212f", c: "#254359", C: "#426b7f", B: "#7898a1",
-        p: "#35292a", P: "#5c473b", m: "#856647" } },
+      pal: { H: "#4a2e1c", b: "#a2522a", S: "#e3ab7d", s: "#c78f62", E: "#1d1410", K: "#d8b25a",
+             C: "#3f6e8f", c: "#335a75", G: "#2b1b10", g: "#7a7a7a", P: "#5a4636", O: "#2e1f15", A: "#e3ab7d" } },
     { tag: "P2", name: "REVIEWER COMMENTS", tagColor: "#f39a88",
-      pal: { H: "#201c20", h: "#352f31", l: "#60514a",
-        D: "#19171e", c: "#2e2a30", C: "#494044", B: "#776356",
-        p: "#28252b", P: "#453e41", m: "#6c6060",
-        q: "#2f2020", Q: "#59382b", t: "#865837", d: "#c08f5f" } }
+      pal: { H: "#1f1915", b: "#5b2a1a", S: "#d79f72", s: "#bb8458", E: "#1d1410", K: "#2f3b46",
+             C: "#7a3328", c: "#622920", G: "#2b1b10", g: "#7a7a7a", P: "#3d342e", O: "#22170f", A: "#d79f72" } }
   ];
-  var LEATHER = {
-    X: "#130f12", k: "#291b1a", s: "#86482f", S: "#c37b4b", L: "#eeb26d",
-    q: "#43281d", Q: "#79472c", t: "#ac7345", d: "#d29d62",
-    o: "#b88846", O: "#f2c576", g: "#787573", G: "#d0c7af",
-    v: "#b79566", V: "#f1d6a1", r: "#651d20", R: "#a22e23", a: "#cf4e31",
-    "!": "#ffdc89", e: "#fff1ba", E: "#ff5923", T: "#d04522"
-  };
-
-  var DRIFTER = [
-    ".........XXXXX..XXX......",
-    "........XhllhhHHhhlX.....",
-    "........XHHHhhhhhhldX....",
-    "........XHHHHHHhhhhlX....",
-    "...XX...XkqqqqqqQotQX....",
-    "....XhhHXXXXXXHHhhhlld!!X",
-    ".....XXXXXXXXXXXXXXXXXXX.",
-    ".........XkqkXXgeXX......",
-    ".........XksqksSSsX......",
-    "........XkqkqsSssL!X.....",
-    ".........XkqksqkXXQqqQTE.",
-    "..........XqsksSdX.......",
-    "........XXCXkqsqkX.......",
-    "......XXCCcCCXXXXXX......",
-    "....XXCCccDDcccCVV!X.....",
-    "...XBccDccVVDccVcDBXX....",
-    "..XBcDcccVccVDVcDcXtX....",
-    "..XCCvvcVccDcVccBXqt!X...",
-    ".XBCvccvcDDccCBBXvqtdX...",
-    ".XCvccDDccBcBBXXQvqQt!X..",
-    ".XvccDccBCBBXXvVQvXQt!X..",
-    ".....XqQQtXqqQvVOvXQttX..",
-    "......XQtXqqQQvVQvXqqQX..",
-    ".......XXqqqqqvvqvXgooX..",
-    ".........XX.......XkqsX..",
-    "..................XssSX..",
-    "...................XsLX..",
-    "....................XX..."
-  ];
-  var REVIEWER = [
-    "..........XXXXXXXXX......",
-    ".........XHhhhlhhhlX.....",
-    ".........XHHHHHHhhhlX....",
-    "........XHHHHHHHHhhlX....",
-    "........XXXXXXXXXXgoX..XX",
-    "...XXHHHhhhhhhhhhhllld!!X",
-    "..XXXXXXXXXXXXXXXXXXXXXX.",
-    ".........XHHgkXgeXX......",
-    ".........XgkqksSSqX......",
-    ".........XkqsSqqsL!X.....",
-    "..........XkskXkXqX......",
-    ".......XXXXkqsSvLXX......",
-    "........XlXXksqsSX.......",
-    "........XCcrrXXXX........",
-    ".......XXCcXrRaRRX.......",
-    "......XCCXcCXrRrXclX.....",
-    ".....XCCcXccXkrXcCc!X....",
-    "....XCCccXcBCXrXCcc!X....",
-    "....XCccDXDcCXkXccDc!X...",
-    "...XCCcDXXDDcCgXcDXc!X...",
-    "...XccDX.XcDDCXXcDXcB!X..",
-    "...XCcDXXXcDDCXXcDXccBX..",
-    "....XccCXDDDDCokcDXDc!X..",
-    ".....XXcXDDDDcXkcDXDcgX..",
-    ".......XX.........XkqqX..",
-    "..................XssSX..",
-    "..................XqsLX..",
-    "...................XsSX..",
-    "....................XX..."
+  // Facing right; the second rider is mirrored. A = hand hovering over the holster (g).
+  var RIDER = [
+    "....HHHH....", "...HHHHHH...", "...bbbbbb...", ".HHHHHHHHHH.", "....SSSSS...",
+    "....SSSSES..", "....SSSSSSS.", "....sSSSS...", "....KKKKK...", "...CCCCCCC..",
+    "..CCCCCCCCC.", "..CcCCCCCCC.", "..CcCCCCCCC.", "..CcGGGGGGC.", "..CcPPPPPgA.",
+    "..CcPPPPPg..", "..Cc.PP.PP..", "..C..PP.PP..", ".....PP.PP..", ".....PP.PP..",
+    "....OOO.OOO.", "....OOO.OOO."
   ];
 
-  // The belt, holster and boots stay planted. The reviewer stands back on his heel.
-  var DRIFTER_STANCE = [
-    ".......XkppppppqqqX.........",
-    "......XXqttoQotOOOQX........",
-    ".....XttXXqoQoQOqOqX........",
-    ".....XqQggGXkkkkkkkX........",
-    ".....XXggXXXPpkpPPm!X.......",
-    "......XqttoXpXXpPPPmX.......",
-    ".....XXqqQtXpX.XpPPmX.......",
-    ".....XXqQOXpX..XppPm!X......",
-    ".....XXqQtXpX...XpPPmX......",
-    "....XppXqXpX....XpPmmX......",
-    "....XpPmXPpX....XppPm!X.....",
-    "....XpmPppX.....XpmmPPX.....",
-    "...XppPPmPX......XpPmmX.....",
-    "...XpPpppX.......XppmPdX....",
-    "...XQQttQX.......XQQttdX....",
-    "...XqqqQtX.......XqqqQdX....",
-    "...XqqQQtX.......XqqQQdX....",
-    "...XqqQtQX.......XqqQttX....",
-    "...XqQQtX.........XqqQtX....",
-    "...XqqqQX.........XqqqqX....",
-    ".Q.XtQogX.......Q.XtQotX....",
-    "QOgXqQttdX.....QOggXQQtd!X..",
-    ".q.XqqQdtdX.....q.XqqQQttdX.",
-    "...XXX.XXXX.......XXX.XXXXX."
-  ];
-  var REVIEWER_STANCE = [
-    ".....XcXkppppppqqqXX........",
-    "....XcXXqttoQotOOOQXX.......",
-    "....XXttXXqoQoQOqOqXX.......",
-    "....XXqQggGXkkkkkkkXX.......",
-    "...XCXXggXXXPpkpPPm!X.......",
-    "...XccXqttoXppXpPPm!X.......",
-    "...XccXqqQtXpXDXpPPmX.......",
-    "..XCcDXqQOXpXDDXpPmm!X......",
-    "..XccDXqQtXpXDDDXpPPmX......",
-    "..XccDXXqXPpXkDDXppPm!X.....",
-    ".XCccXpPXmPXkkDDDXPmmPX.....",
-    ".....XpmPppXXXkkDXppPmX.....",
-    ".....XppPPpX..XXXkXpmm!X....",
-    ".....XpPpmPX.....XXppmPX....",
-    ".....XQttttX......XQtttdX...",
-    ".....XqqqQtX......XqQQQdX...",
-    ".....XqqQQtX......XqqQtdX...",
-    ".....XqqQtQX.......XqQttX...",
-    ".....XqQQtX........XqqQtX...",
-    ".....XqqqQX........XqqQtX...",
-    "...Q.XtQogX......Q.XtQotX...",
-    "..QOgXqQttdX....QOggXQQtd!X.",
-    "...q.XqqQdtdX....q.XqqQttddX",
-    ".....XXX.XXXX......XXX.XXXXX"
-  ];
-
-  // The woven fringe and the split duster each have three wind poses.
-  var FRINGE = [
-    ["....XVcDDccBXXX", "....XcDccBXX...", "....XccBXXX....", "....XCBX.X.....",
-      "....XcBX.......", "....XcX.X......", "....XX.........", ".....X........."],
-    ["....XVcDDccBXXX", "....XcDccBXX...", "...XccCBXX.....", "...XCBCX.X.....",
-      "...XcXX........", "...XX.X........", "....X.........."],
-    ["....XVcDDccBXXX", "...XccDccBXX...", "..XcccBBXX.....", "..XCBXXX.X.....",
-      ".XcXX.X........", ".XX.X.........."]
-  ];
-  var COAT_TAIL = [
-    [".....XcDc", ".....XcDc", "....XCcDc", "....XcDcX", "...XCcDX.", "...XcDX..", "..XccX...", "..XXX...."],
-    [".....XcDc", "....XCcDc", "....XcDcc", "...XccDcX", "..XCcDcX.", ".XccDXX..", ".XXXX...."],
-    ["....XCcDc", "...XCcDcc", "..XccDDcX", ".XccDcXX.", "XCcDXX...", "XXXX....."]
-  ];
-  var DRIFTER_HAND = [
-    [".XX.....", "XQtX....", ".XoQXX..", ".XsSSLX.", "..XsXsX.", "...X.X.."],
-    [".XX.....", "XQtX....", ".XoQXX..", ".XsSSLX.", "..XsXSLX", "...X.XX."]
-  ];
-  var REVIEWER_HAND = [
-    ["XXX.....", "XccX....", ".XcgXX..", ".XssSLX.", "..XsSS!X", "...XsX.X", "....X..."],
-    ["XXX.....", "XccX....", ".XcgXX..", ".XssSLX.", "..XsXSLX", "...X.XX."]
-  ];
-
-  function paintRider(rd, i) {
-    function suit(ink) {
-      function piece(rows) {
-        var g = layer(rows[0].length, rows.length);
-        stamp(g, rows, ink, 0, 0);
-        return g.canvas;
-      }
-      return {
-        upper: piece(i ? REVIEWER : DRIFTER),
-        lower: piece(i ? REVIEWER_STANCE : DRIFTER_STANCE),
-        hem: (i ? COAT_TAIL : FRINGE).map(piece),
-        hand: (i ? REVIEWER_HAND : DRIFTER_HAND).map(piece)
-      };
+  function drawRider(i, t) {
+    var p = RIDERS[i].pal, x = cx + (i ? spacing : -spacing) - 6 * PX, y = FEET + 2 - RIDER.length * PX, phase = i * 1.3;
+    var blink = (t + phase) % 3.7 < 0.14, twitch = (t + phase * 0.7) % 2.9 < 0.22, flutter = Math.floor((t + phase) * 2) % 2 === 1;
+    function dot(color, c, r) { rect(ctx, color, x + (i ? 11 - c : c) * PX, y + r * PX, PX, PX); }
+    oval(ctx, "#28182056", x + 6 * PX, FEET + 1, 14, 1);
+    for (var r = 0; r < RIDER.length; r++) for (var c = 0; c < 12; c++) {
+      var ch = RIDER[r][c];
+      if (ch === "E" && blink) ch = "S";
+      if (ch === "A" && twitch) ch = ".";
+      if (r === 13 && c === 10 && twitch) ch = "A";
+      if (flutter && r === 17 && c === 2) ch = ".";
+      if (flutter && r === 17 && c === 1) ch = "C";
+      if (ch !== ".") dot(p[ch], c, r);
     }
-    var ink = Object.assign({}, LEATHER, rd.pal);
-    rd.sun = suit(ink);
-    // The same hard edge light turns silver as the street fades to night.
-    var cool = {};
-    Object.keys(ink).forEach(function (key) { cool[key] = mix(ink[key], "#1b2647", 0.24); });
-    rd.moon = suit(Object.assign(cool, {
-      X: "#0e0d17", "!": "#c4d9ed", e: "#fff7df", g: "#86909e", G: "#d2d7da",
-      B: "#8196ae", d: "#ad9485", E: ink.E, T: ink.T
-    }));
-  }
-
-  function drawSmoke(t, breath) {
-    // A thin curl, anchored to the ember even as the drifter inhales.
-    for (var j = 0; j < 11; j++) {
-      var wave = j * 0.84 - t * 2.2;
-      var x = 11 + Math.round(j * (0.42 + 0.2 * Math.sin(wave)));
-      ctx.globalAlpha = (0.88 - 0.064 * j) * (0.8 + 0.2 * Math.cos(wave));
-      rect(ctx, "#fff3d5", x, 9 - breath - j, 1, 1);
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function drawRider(i, t, night) {
-    var rd = RIDERS[i], beat = t + i * 1.3, x = cx + (i ? spacing : -spacing);
-    var breath = Math.sin(beat * 1.48 - 0.6) > 0.36 ? 1 : 0;
-    var wind = Math.round(1 + Math.sin(t * 1.9 + i * 0.8 + Math.sin(beat * 2.6) * 0.46));
-    var flex = (beat + 1.9) % 4.7, twitch = flex < 0.15 || (flex > 0.31 && flex < 0.43);
-    var squint = (beat + 2.1) % 5.3;
-    ctx.save();
-    ctx.translate(x, FEET - 46);
-    if (i) ctx.scale(-1, 1);
-
-    // Only three rows of street below the heels. Cast the shadows outwards
-    // from the low central sun, widening into the bottom edge of the strip.
-    oval(ctx, "#28182056", 0, 46, 15, 1);
-    rect(ctx, "#31192180", -18, 47, 15, 1);
-    rect(ctx, "#31192180", -1, 47, 12, 1);
-    rect(ctx, "#31192187", -29, 48, 34, 1);
-    rect(ctx, "#31192178", -41, 49, 38, 1);
-
-    function figure(suit) {
-      ctx.drawImage(suit.lower, -13, 23);
-      ctx.drawImage(suit.upper, -13, -breath);
-      if (i) ctx.drawImage(suit.hem[wind], -17, 34);
-      else ctx.drawImage(suit.hem[wind], -16, 21 - breath);
-      ctx.drawImage(suit.hand[twitch ? 1 : 0], -8, 20 - breath);
-    }
-    if (night < 1) figure(rd.sun);
-    if (night > 0) {
-      ctx.globalAlpha = night;
-      figure(rd.moon);
-      ctx.globalAlpha = 1;
-    }
-
-    if (squint < 0.86) {
-      rect(ctx, LEATHER.X, 2, 7 - breath, 2, 1);
-      if (squint > 0.11) rect(ctx, LEATHER.d, 3, 7 - breath, 1, 1);
-    }
-    var jingle = (t + i * 2.8 + 1) % 6.1;
-    if (jingle < 0.23) {
-      var spur = i ? -10 : -12;
-      rect(ctx, LEATHER.O, spur, 44, 1, 1);
-      if (jingle > 0.07 && jingle < 0.16) {
-        rect(ctx, C.star, spur - 1, 44, 3, 1);
-        rect(ctx, C.star, spur, 43, 1, 3);
-      }
-    }
-    if (!i) drawSmoke(t, breath);
-    ctx.restore();
+    dot(p.K, 2, flutter ? 9 : 8); // bandana tail in the wind
   }
 
   // 5x7 slab letters for the plates. Narrow strips use the shop alphabet.
@@ -1093,7 +884,7 @@
     }
     if (moon) drawOrb(true, moon[0], moon[1], moon[2]);
     drawDust(t, night);
-    drawRider(0, t, night); drawRider(1, t, night);
+    drawRider(0, t); drawRider(1, t);
     RIDERS.forEach(drawLabel);
   }
 
@@ -1176,7 +967,6 @@
     tumble = paintTumble();
     funnel = paintFunnel();
     sharks = [paintMiniShark(false), paintMiniShark(true)];
-    RIDERS.forEach(paintRider);
     layout();
   }
   function show() {
